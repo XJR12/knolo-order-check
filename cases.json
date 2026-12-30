@@ -1,0 +1,83 @@
+[
+  {
+    "name": "late_arriving_conflict",
+    "rows": [
+      ["A", 100],
+      ["A", 100],
+      ["A", 200]
+    ],
+    "expected": ["conflict", "conflict", "conflict"]
+  },
+  {
+    "name": "all_keys_empty",
+    "rows": [
+      ["", 0],
+      ["   ", 1],
+      ["   ", 5]
+    ],
+    "expected": ["missing", "missing", "missing"]
+  },
+  {
+    "name": "zero_amount_valid",
+    "rows": [
+      ["zero", 0],
+      ["zero", 0],
+      ["0", 0]
+    ],
+    "expected": ["accepted", "duplicate", "accepted"]
+  },
+  {
+    "name": "case_sensitive_keys",
+    "rows": [
+      ["abc", 100],
+      ["ABC", 100],
+      ["Abc", 200],
+      ["abc", 100],
+      ["ABC", 100]
+    ],
+    "expected": ["accepted", "accepted", "accepted", "duplicate", "duplicate"]
+  },
+  {
+    "name": "leading_zeros_preserved",
+    "rows": [
+      ["007", 700],
+      ["7", 700],
+      ["07", 700],
+      ["007", 700]
+    ],
+    "expected": ["accepted", "accepted", "accepted", "duplicate"]
+  },
+  {
+    "name": "ascii_space_trim_only",
+    "rows": [
+      ["  Item  ", 50],
+      ["Item", 50],
+      ["\tItem\t", 50]
+    ],
+    "expected": ["accepted", "duplicate", "accepted"]
+  },
+  {
+    "name": "conflict_isolated_by_key",
+    "rows": [
+      ["A", 10],
+      ["B", 20],
+      ["A", 11],
+      ["B", 20],
+      ["C", 30],
+      ["A", 10]
+    ],
+    "expected": ["conflict", "accepted", "conflict", "duplicate", "accepted", "conflict"]
+  },
+  {
+    "name": "mixed_edge_outcomes",
+    "rows": [
+      ["", 7],
+      [" k ", 0],
+      ["k", 0],
+      ["  ", 9],
+      ["K", 0],
+      ["k", 1]
+    ],
+    "expected": ["missing", "conflict", "conflict", "missing", "accepted", "conflict"]
+  }
+]
